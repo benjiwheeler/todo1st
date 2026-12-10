@@ -1,10 +1,10 @@
 # Todoist integration and task-selection specification
 
-Companion to `PLAN.md` and `AGENTS.md` for Ben's Task Coach. This document records the actual custom filter, the intended selection behavior, and integration requirements. It is not a description of already implemented code.
+Companion to `PLAN.md` and `AGENTS.md` for Ben's "Todo1st" task coach. This document records the actual custom filter, the intended selection behavior, and integration requirements. It is not a description of already implemented code.
 
 ## 1. Source of truth
 
-Todoist owns task titles, descriptions, labels, priorities, due dates, recurrence, and completion state. Task Coach presents and completes tasks; it is not a second task manager. Both the visual coach and the audio episode generator must use the same read-only candidate selection engine. Only an explicit user action in the application may complete a task.
+Todoist owns task titles, descriptions, labels, priorities, due dates, recurrence, and completion state. Todo1st presents and completes tasks; it is not a second task manager. Both the visual coach and the audio episode generator must use the same read-only candidate selection engine. Only an explicit user action in the application may complete a task.
 
 Ben's custom saved filter is named `today` (ID `2333723649`). This is **not** the same as Todoist's built-in Today view or the raw filter expression `today`. In particular, the custom view includes all `@asap` tasks and a specific subset of overdue tasks, and deliberately groups tasks in a particular order.
 
@@ -20,7 +20,7 @@ The following is the saved query, preserving its clauses and their order:
 
 ### Ordered groups, for readability
 
-The table describes the clauses, not additional eligibility rules. Where a task belongs to more than one group, its earliest matching group wins for Task Coach.
+The table describes the clauses, not additional eligibility rules. Where a task belongs to more than one group, its earliest matching group wins for Todo1st.
 
 | Group | Description |
 |---:|---|
@@ -71,7 +71,7 @@ The filter establishes rank and membership. Context establishes whether a task i
 | `@work` | Work-related context; relevant when requested. |
 | `@daily` | Daily routine marker; not a completion or scheduling instruction by itself. |
 | `@routine` | Routine task marker. |
-| `@postponable` | May be postponed in Ben's separate workflow; not permission for Task Coach to reschedule it. |
+| `@postponable` | May be postponed in Ben's separate workflow; not permission for Todo1st to reschedule it. |
 | `@next`, `@backlog`, `@onhold`, `@list`, `@graveyard`, `@date-specific` | Existing workflow labels; do not invent global exclusion rules or mutation behavior for them. |
 
 Use explicit context controls, such as home / away / unspecified, computer available / unavailable / unspecified, and optional time-of-day overrides. Do not infer location from IP, request location permission, or exclude all unlabeled tasks when context is unspecified. Initially a simple context filter and manual skip are sufficient; more nuanced feasibility judgments can be added later. Treat exact time thresholds for morning and evening as configurable proposals, not established requirements. Use America/New_York as the initial user timezone unless configured otherwise.

@@ -1,4 +1,4 @@
-# Task Coach — Product and Implementation Plan
+# Todo1st task coach — Product and Implementation Plan
 
 Status: initial specification, December 2026
 
